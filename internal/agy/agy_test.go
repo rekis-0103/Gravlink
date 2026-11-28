@@ -21,7 +21,7 @@ func TestTranscriptReadAndHydrateFull(t *testing.T) {
 	}
 
 	compact := `{"step_index":0,"source":"USER_EXPLICIT","type":"USER_INPUT","status":"DONE","created_at":"2026-11-14T05:38:43Z","content":"<USER_REQUEST>Build Gravlink</USER_REQUEST>"}
-{"step_index":1,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-11-14T05:38:45Z","content":"short...","truncated_fields":["content"],"unknown_future_field":123}
+{"step_index":1,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-11-14T05:38:45Z","model":"gemini-4-neon-medium","content":"short...","truncated_fields":["content"],"unknown_future_field":123}
 `
 	full := `{"step_index":0,"source":"USER_EXPLICIT","type":"USER_INPUT","status":"DONE","created_at":"2026-11-14T05:38:43Z","content":"<USER_REQUEST>Build Gravlink</USER_REQUEST>"}
 {"step_index":1,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-11-14T05:38:45Z","content":"full detailed response from transcript_full"}
@@ -47,6 +47,9 @@ func TestTranscriptReadAndHydrateFull(t *testing.T) {
 	}
 	if steps[1].Content != "full detailed response from transcript_full" {
 		t.Fatalf("expected hydrated content, got %q", steps[1].Content)
+	}
+	if steps[1].Model != "gemini-4-neon-medium" {
+		t.Fatalf("expected model gemini-4-neon-medium, got %q", steps[1].Model)
 	}
 }
 

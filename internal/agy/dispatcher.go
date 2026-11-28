@@ -587,8 +587,11 @@ func (d *Dispatcher) ListModels(ctx context.Context) []ModelOption {
 
 func defaultModels() []ModelOption {
 	return []ModelOption{
-		{ID: "gemini-4-argon-medium", Label: "Gemini 4 Argon (Medium)"},
+		{ID: "gemini-4-neon-medium", Label: "Gemini 4 Neon (Medium)"},
+		{ID: "gemini-4-neon-high", Label: "Gemini 4 Neon (High)"},
 		{ID: "gemini-4-hydrogen-high", Label: "Gemini 4 Hydrogen (High)"},
+		{ID: "gemini-pro-orchestrator-neon", Label: "Orchestrator (Neon)"},
+		{ID: "gemini-4-argon-medium", Label: "Gemini 4 Argon (Medium)"},
 		{ID: "gemini-3.8-flash-medium", Label: "Gemini 3.8 Flash (Medium)"},
 	}
 }

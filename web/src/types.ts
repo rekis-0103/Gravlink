@@ -31,6 +31,7 @@ export interface TranscriptStep {
   type: string;
   status: string;
   created_at: string;
+  model?: string;
   content?: string;
   thinking?: string;
   tool_calls?: ToolCall[];

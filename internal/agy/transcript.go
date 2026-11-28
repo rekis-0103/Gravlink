@@ -22,6 +22,7 @@ type TranscriptStep struct {
 	Type            string     `json:"type"`
 	Status          string     `json:"status"`
 	CreatedAt       string     `json:"created_at"`
+	Model           string     `json:"model,omitempty"`
 	Content         string     `json:"content,omitempty"`
 	Thinking        string     `json:"thinking,omitempty"`
 	ToolCalls       []ToolCall `json:"tool_calls,omitempty"`
