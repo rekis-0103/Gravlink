@@ -62,6 +62,7 @@ func printUsage() {
 	fmt.Println(`Gravlink — LAN-only mobile companion for Antigravity IDE
 
 Usage:
+  gravlink [flags]         Start the LAN web server for the current directory
   gravlink start [flags]   Start the LAN web server (default)
   gravlink setup [flags]   Set or update the host login password
   gravlink doctor [flags]  Verify Antigravity IDE integration contracts
@@ -85,12 +86,14 @@ func runStart(args []string) {
 	if *port > 0 {
 		cfg.Port = *port
 	}
-	if *wsPath != "" {
-		cfg.Workspace = *wsPath
-	} else if cfg.Workspace == "" {
+	workspaceRoot := strings.TrimSpace(*wsPath)
+	if workspaceRoot == "" {
 		cwd, err := os.Getwd()
-		must(err)
-		cfg.Workspace = cwd
+		if err == nil && cwd != "" {
+			workspaceRoot = cwd
+		} else {
+			workspaceRoot = cfg.Workspace
+		}
 	}
 	cfg.UseTLS = !*useHTTP
 	cfg.StrictSubnet = !*allRFC1918
@@ -115,7 +118,7 @@ func runStart(args []string) {
 	must(err)
 	defer func() { _ = audit.Close() }()
 
-	exp, err := workspace.NewExplorer(cfg.Workspace)
+	exp, err := workspace.NewExplorer(workspaceRoot)
 	must(err)
 
 	localSubnets, lanIPs := security.LocalInterfaceSubnets()
@@ -304,12 +307,13 @@ func runDoctor(args []string) {
 	cfg, err := config.LoadOrInit(*dataDir)
 	must(err)
 
-	ws := *wsPath
+	ws := strings.TrimSpace(*wsPath)
 	if ws == "" {
-		ws = cfg.Workspace
-	}
-	if ws == "" {
-		ws, _ = os.Getwd()
+		if cwd, err := os.Getwd(); err == nil && cwd != "" {
+			ws = cwd
+		} else {
+			ws = cfg.Workspace
+		}
 	}
 
 	checks := agy.RunDoctor(context.Background(), cfg.AntigravityDir, ws)

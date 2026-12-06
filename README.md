@@ -61,7 +61,21 @@ go build -o bin/gravlink.exe ./cmd/gravlink
 ./bin/gravlink.exe start
 ```
 
-On startup, Gravlink prints a one-time pairing URL and terminal QR code valid for 5 minutes. Scan it with your phone on the same Wi-Fi network, or press `Enter` in the terminal anytime to generate a fresh code.
+### Install globally (run from any project)
+
+To run `gravlink` from any project folder without installing anything per project (just like `agy`):
+
+```powershell
+# Build frontend once, then install binary into %GOPATH%\bin (ensure it is in PATH)
+cd web; npm run build; cd ..
+go install ./cmd/gravlink
+
+# Then open any project directory and run:
+cd C:\path\to\any-project
+gravlink
+```
+
+On startup, Gravlink uses the current directory as the read-only workspace (override with `-workspace`) and prints a one-time pairing URL and terminal QR code valid for 5 minutes. Scan it with your phone on the same Wi-Fi network, or press `Enter` in the terminal anytime to generate a fresh code.
 
 ### Phone HTTPS & Windows Firewall setup
 
